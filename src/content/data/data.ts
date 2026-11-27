@@ -2,6 +2,7 @@ import type { City, EmbassyContact, HelpService, Phrase, Provider, RoadmapTask, 
 import { toDevanagari } from '../../lib/format';
 import { generatedCities, leipzigPlaces } from './cities';
 import { berlinCity } from './cityBerlin';
+import { paderbornCity } from './cityPaderborn';
 import { CHECKED, L, S } from './util';
 
 const G = {
@@ -142,6 +143,7 @@ export const cities: City[] = [
     sources: [S.leipzigBuergerbueros, S.leipzigOttoSchill, S.leipzigForeignersAuthority, S.leipzigWelcome, S.swHousingSurvey, S.leipzigRentIndex, S.uniFeeOverview, S.uniStart, S.bahnDticket],
   },
   berlinCity,
+  paderbornCity,
   ...generatedCities,
 ];
 

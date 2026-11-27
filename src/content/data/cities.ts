@@ -186,8 +186,9 @@ function cityPage(name: string): City {
   };
 }
 
-/** Leipzig (data.ts) and Berlin (cityBerlin.ts) have hand-written pages. */
-export const generatedCities: City[] = GERMAN_CITIES.filter((n) => n !== 'Leipzig' && n !== 'Berlin').map(cityPage);
+/** Leipzig (data.ts), Berlin (cityBerlin.ts) and Paderborn (cityPaderborn.ts) have hand-written pages. */
+const HAND_WRITTEN = new Set(['Leipzig', 'Berlin', 'Paderborn']);
+export const generatedCities: City[] = GERMAN_CITIES.filter((n) => !HAND_WRITTEN.has(n)).map(cityPage);
 
 /** Leipzig: addresses checked against official sources. */
 export const leipzigPlaces: NonNullable<City['places']> = [
