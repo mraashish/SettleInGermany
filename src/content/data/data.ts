@@ -1,6 +1,7 @@
 import type { City, EmbassyContact, HelpService, Phrase, Provider, RoadmapTask, RuleChange, Rules, ScamWarning } from '../types';
 import { toDevanagari } from '../../lib/format';
 import { generatedCities, leipzigPlaces } from './cities';
+import { berlinCity } from './cityBerlin';
 import { CHECKED, L, S } from './util';
 
 const G = {
@@ -140,6 +141,7 @@ export const cities: City[] = [
     ],
     sources: [S.leipzigBuergerbueros, S.leipzigOttoSchill, S.leipzigForeignersAuthority, S.leipzigWelcome, S.swHousingSurvey, S.leipzigRentIndex, S.uniFeeOverview, S.uniStart, S.bahnDticket],
   },
+  berlinCity,
   ...generatedCities,
 ];
 
