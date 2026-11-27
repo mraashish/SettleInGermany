@@ -191,6 +191,7 @@ function cityPage(name: string): City {
 const HAND_WRITTEN = new Set([
   'Leipzig', 'Berlin', 'Paderborn', 'Hamburg', 'Bremen', 'Stuttgart', 'Mannheim', 'Karlsruhe',
   'Köln', 'Düsseldorf', 'Dortmund', 'Essen', 'Duisburg', 'Bochum', 'Wuppertal', 'Bielefeld', 'Bonn', 'Münster',
+  'München', 'Nürnberg', 'Augsburg',
 ]);
 export const generatedCities: City[] = GERMAN_CITIES.filter((n) => !HAND_WRITTEN.has(n)).map(cityPage);
 
