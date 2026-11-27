@@ -138,7 +138,8 @@ const COMMON_BUDGET = [
 
 export const BUDGET_SOURCES: Source[] = [S.tkStudents, S.bafoegNeeds, S.rundfunkPayment];
 
-function places(name: string) {
+/** The standard places list for a city (map searches). Exported for hand-written pages. */
+export function cityPlaces(name: string) {
   const airport = AIRPORT_BY_CODE[AIRPORT[name] ?? 'FRA'];
   const station = HBF.has(name) ? `${name} Hauptbahnhof` : `Bahnhof ${name}`;
   const church = CHURCH[name];
@@ -177,7 +178,7 @@ function cityPage(name: string): City {
     ],
     appointments: [],
     community: [],
-    places: places(name),
+    places: cityPlaces(name),
     budget: [
       { label: L('Rent (room in a shared flat)', 'भाडा (साझा फ्ल्याटमा कोठा)', 'किराया (साझा फ़्लैट में कमरा)'), value },
       ...COMMON_BUDGET,
@@ -186,8 +187,11 @@ function cityPage(name: string): City {
   };
 }
 
-/** Leipzig (data.ts) and the cities in city*.ts files have hand-written pages. */
-const HAND_WRITTEN = new Set(['Leipzig', 'Berlin', 'Paderborn', 'Hamburg', 'Bremen', 'Stuttgart', 'Mannheim', 'Karlsruhe']);
+/** Leipzig (data.ts), the cities in city*.ts files and the NRW cities (citiesNrw.ts) have hand-written pages. */
+const HAND_WRITTEN = new Set([
+  'Leipzig', 'Berlin', 'Paderborn', 'Hamburg', 'Bremen', 'Stuttgart', 'Mannheim', 'Karlsruhe',
+  'Köln', 'Düsseldorf', 'Dortmund', 'Essen', 'Duisburg', 'Bochum', 'Wuppertal', 'Bielefeld', 'Bonn', 'Münster',
+]);
 export const generatedCities: City[] = GERMAN_CITIES.filter((n) => !HAND_WRITTEN.has(n)).map(cityPage);
 
 /** Leipzig: addresses checked against official sources. */
