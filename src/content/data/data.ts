@@ -12,6 +12,10 @@ import { nrwCities } from './citiesNrw';
 import { munichCity } from './cityMunich';
 import { nurembergCity } from './cityNuremberg';
 import { augsburgCity } from './cityAugsburg';
+import { frankfurtCity } from './cityFrankfurt';
+import { wiesbadenCity } from './cityWiesbaden';
+import { dresdenCity } from './cityDresden';
+import { hannoverCity } from './cityHannover';
 import { CHECKED, L, S } from './util';
 
 const G = {
@@ -162,6 +166,10 @@ export const cities: City[] = [
   munichCity,
   nurembergCity,
   augsburgCity,
+  frankfurtCity,
+  wiesbadenCity,
+  dresdenCity,
+  hannoverCity,
   ...generatedCities,
 ];
 
