@@ -5,6 +5,9 @@ import { berlinCity } from './cityBerlin';
 import { paderbornCity } from './cityPaderborn';
 import { hamburgCity } from './cityHamburg';
 import { bremenCity } from './cityBremen';
+import { stuttgartCity } from './cityStuttgart';
+import { mannheimCity } from './cityMannheim';
+import { karlsruheCity } from './cityKarlsruhe';
 import { CHECKED, L, S } from './util';
 
 const G = {
@@ -148,6 +151,9 @@ export const cities: City[] = [
   paderbornCity,
   hamburgCity,
   bremenCity,
+  stuttgartCity,
+  mannheimCity,
+  karlsruheCity,
   ...generatedCities,
 ];
 
