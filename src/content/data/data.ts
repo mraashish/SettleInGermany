@@ -3,6 +3,8 @@ import { toDevanagari } from '../../lib/format';
 import { generatedCities, leipzigPlaces } from './cities';
 import { berlinCity } from './cityBerlin';
 import { paderbornCity } from './cityPaderborn';
+import { hamburgCity } from './cityHamburg';
+import { bremenCity } from './cityBremen';
 import { CHECKED, L, S } from './util';
 
 const G = {
@@ -144,6 +146,8 @@ export const cities: City[] = [
   },
   berlinCity,
   paderbornCity,
+  hamburgCity,
+  bremenCity,
   ...generatedCities,
 ];
 
