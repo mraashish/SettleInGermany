@@ -1,3 +1,4 @@
+import type { Repeat } from '@/features/reminders/recurrence';
 import { createPersistedStore } from '@/lib/createStore';
 
 /**
@@ -14,6 +15,10 @@ export interface Reminder {
   offsets: number[];
   notificationIds: string[];
   linkedGuide?: string;
+  /** Preset kind (visa, blockedPayout, rundfunk…) so the label follows the app language. */
+  kind?: string;
+  /** Repeating deadlines keep `date` as the next occurrence. Missing = 'none'. */
+  repeat?: Repeat;
 }
 
 export const DEFAULT_OFFSETS = [90, 30, 7];

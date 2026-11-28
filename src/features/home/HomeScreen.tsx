@@ -15,6 +15,7 @@ import {
 } from '@/ui';
 import { stageIndex, useRoadmapData } from '../roadmap/useRoadmapData';
 import { useRoadmapActions } from '../roadmap/actions';
+import { FxCard, LessonCard, UpcomingDeadlines } from './HabitCards';
 
 function Greeting() {
   const { t, i18n } = useTranslation();
@@ -63,7 +64,7 @@ export function useAlertsForMe() {
 }
 
 export function HomeScreen() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const th = useTheme();
   const { c } = th;
   const l = useL();
@@ -71,7 +72,7 @@ export function HomeScreen() {
   const profile = usePrefs((s) => s.profile);
   const { data: cities = [] } = useCities();
   const city = cities.find((x) => x.slug === profile.city)?.name ?? '';
-  const { next3, stats, deadlines, current } = useRoadmapData();
+  const { next3, stats, current } = useRoadmapData();
   const { toggle } = useRoadmapActions();
   const s = stats(current);
   const alerts = useAlertsForMe();
@@ -103,6 +104,9 @@ export function HomeScreen() {
         </Pressable>
       </Link>
 
+      <LessonCard />
+      <FxCard />
+
       <Card>
         <SectionTitle action={
           <Link href={roadmapHref as never} asChild>
@@ -115,22 +119,7 @@ export function HomeScreen() {
         ))}
       </Card>
 
-      {deadlines.length ? (
-        <View style={{ gap: 8 }}>
-          <SectionTitle>{t('home.upcoming')}</SectionTitle>
-          <Card padded={false} style={{ paddingHorizontal: 16 }}>
-            {deadlines.slice(0, 3).map((v, i) => (
-              <View key={v.id} style={{ minHeight: 56, flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: i ? 1 : 0, borderColor: c.divider, paddingVertical: 8 }}>
-                <View style={{ flex: 1 }}>
-                  <Text size={15} weight="600">{v.title}</Text>
-                  <Text variant="caption" color="muted">{formatDate(v.due!, i18n.language)}</Text>
-                </View>
-                <DueChip due={v.due!} compact />
-              </View>
-            ))}
-          </Card>
-        </View>
-      ) : null}
+      <UpcomingDeadlines />
 
       <Link href="/assist/scan" asChild>
         <Pressable accessibilityRole="link" style={{ backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: th.shape.card, paddingVertical: 14, paddingHorizontal: 16, flexDirection: 'row', alignItems: 'center', gap: 14 }}>

@@ -13,6 +13,8 @@ import { Platform, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { useContentSync } from '@/content/sync';
+import { syncFxBackgroundTask } from '@/features/fx/background';
+import { refreshRecurringReminders } from '@/features/reminders/schedule';
 import { ConsentHost } from '@/features/consent/ConsentHost';
 import { useNotificationLinks } from '@/services/notifications';
 import { tabForPath } from '@/lib/navigation';
@@ -41,6 +43,8 @@ function Shell() {
   useEffect(() => {
     configurePurchases();
     applySavedLanguage();
+    void refreshRecurringReminders();
+    void syncFxBackgroundTask();
   }, []);
 
   // First launch → onboarding. On web only the app home redirects, so public guide

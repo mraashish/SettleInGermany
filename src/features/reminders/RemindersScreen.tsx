@@ -5,12 +5,9 @@ import { Platform, Pressable, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
 import { daysUntil, formatDate, toneForDays } from '@/lib/deadline';
-import { type Reminder, useReminders } from '@/store/reminders';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Button, DeadlineChip, DueChip, EmptyState, Icon, Overline, Screen, Text } from '@/ui';
-import { useRoadmapData } from '../roadmap/useRoadmapData';
-
-type Row = { id: string; title: string; date: string; reminder?: Reminder; href?: string };
+import { type DeadlineRow as Row, useDeadlineRows } from './useDeadlineRows';
 
 function Group({ title, rows, valid }: { title: string; rows: Row[]; valid?: boolean }) {
   const { t, i18n } = useTranslation();
@@ -27,7 +24,7 @@ function Group({ title, rows, valid }: { title: string; rows: Row[]; valid?: boo
             style={{ minHeight: 60, flexDirection: 'row', alignItems: 'center', gap: 12, borderTopWidth: i ? 1 : 0, borderColor: c.divider, paddingVertical: 8 }}>
             <View style={{ flex: 1 }}>
               <Text size={15} weight="600">{r.title}</Text>
-              <Text variant="caption" color="muted">{valid ? t('reminders.expires', { date: formatDate(r.date, i18n.language) }) : formatDate(r.date, i18n.language, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}</Text>
+              <Text variant="caption" color="muted">{valid ? t('reminders.expires', { date: formatDate(r.date, i18n.language) }) : formatDate(r.date, i18n.language, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' })}{r.repeat && r.repeat !== 'none' ? ` · ${t(`reminders.repeats.${r.repeat}`)}` : ''}</Text>
             </View>
             {valid ? <DeadlineChip tone="done" icon={Check} label={t('reminders.validChip')} /> : <DueChip due={r.date} compact={toneForDays(daysUntil(r.date)) === 'neutral'} />}
           </Pressable>
@@ -41,12 +38,7 @@ export function RemindersScreen() {
   const { t } = useTranslation();
   const th = useTheme();
   const { c } = th;
-  const reminders = useReminders();
-  const { deadlines } = useRoadmapData();
-  const rows: Row[] = [
-    ...deadlines.map((v) => ({ id: `task-${v.id}`, title: v.title, date: v.due!, href: v.href })),
-    ...reminders.map((r) => ({ id: r.id, title: r.title, date: r.date, reminder: r })),
-  ].sort((a, b) => daysUntil(a.date) - daysUntil(b.date));
+  const rows = useDeadlineRows();
   const attention = rows.filter((r) => daysUntil(r.date) <= 30);
   const coming = rows.filter((r) => daysUntil(r.date) > 30 && daysUntil(r.date) <= 365 * 2);
   const valid = rows.filter((r) => daysUntil(r.date) > 365 * 2);

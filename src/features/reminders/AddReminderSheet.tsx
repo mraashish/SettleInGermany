@@ -7,15 +7,16 @@ import { useTranslation } from 'react-i18next';
 
 import { formatDate } from '@/lib/deadline';
 import { useLayout } from '@/lib/useLayout';
-import { cancelReminder, requestPermission, scheduleReminder } from '@/services/notifications';
 import { parseDate } from './dates';
-import { DEFAULT_OFFSETS, deleteReminder, remindersStore, upsertReminder } from '@/store/reminders';
+import { DEFAULT_OFFSETS_FOR, offsetChoicesFor, type Repeat, REPEATS } from './recurrence';
+import { cancelReminder, type Kind, KINDS, saveReminder } from './schedule';
+import { deleteReminder, remindersStore } from '@/store/reminders';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Button, Chip, Screen, Text, TextField } from '@/ui';
 
 
-const KINDS = ['visa', 'permit', 'passport', 'insurance', 'semesterFee', 'tax', 'other'] as const;
-type Kind = (typeof KINDS)[number];
+/** Sensible repeat for each preset: blocked-account payouts monthly, Rundfunkbeitrag quarterly, semester fee per semester. */
+const REPEAT_FOR: Partial<Record<Kind, Repeat>> = { blockedPayout: 'monthly', rundfunk: 'quarterly', semesterFee: 'semester' };
 const newId = () => `r-${Date.now()}`;
 
 export function AddReminderSheet() {
@@ -26,10 +27,14 @@ export function AddReminderSheet() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const existing = remindersStore.get().items.find((r) => r.id === id);
   const kindOf = (title: string): Kind => KINDS.find((k) => t(`reminders.kinds.${k}`) === title) ?? 'other';
-  const [kind, setKind] = useState<Kind>(existing ? kindOf(existing.title) : 'visa');
-  const [custom, setCustom] = useState(existing && kindOf(existing.title) === 'other' ? existing.title : '');
+  const initialKind: Kind = existing ? ((existing.kind as Kind | undefined) ?? kindOf(existing.title)) : 'visa';
+  const [kind, setKind] = useState<Kind>(initialKind);
+  const [custom, setCustom] = useState(existing && initialKind === 'other' ? existing.title : '');
   const [dateText, setDateText] = useState(existing ? existing.date.split('-').reverse().join('.') : '');
-  const [offsets, setOffsets] = useState<number[]>(existing?.offsets ?? DEFAULT_OFFSETS);
+  const [repeat, setRepeatState] = useState<Repeat>(existing?.repeat ?? 'none');
+  const [offsets, setOffsets] = useState<number[]>(existing?.offsets ?? DEFAULT_OFFSETS_FOR.none);
+  const setRepeat = (r: Repeat) => { setRepeatState(r); setOffsets(DEFAULT_OFFSETS_FOR[r]); };
+  const pickKind = (k: Kind) => { setKind(k); if (!existing) setRepeat(REPEAT_FOR[k] ?? 'none'); };
   const [note, setNote] = useState(existing?.note ?? '');
   const [error, setError] = useState<string | null>(null);
   const iso = parseDate(dateText);
@@ -38,11 +43,8 @@ export function AddReminderSheet() {
   const save = async () => {
     if (!iso) { setError(t('reminders.dateError')); return; }
     const title = kind === 'other' ? custom.trim() || t('reminders.reminder') : t(`reminders.kinds.${kind}`);
-    const r = { id: existing?.id ?? newId(), title, date: iso, note, offsets, notificationIds: existing?.notificationIds ?? [] };
-    if (await requestPermission()) {
-      r.notificationIds = await scheduleReminder(r, (days) => ({ title: t('reminders.notifTitle', { title, count: days }), body: note || t('reminders.notifBody', { date: formatDate(iso, i18n.language) }) }));
-    }
-    upsertReminder(r);
+    const valid = offsetChoicesFor(repeat);
+    await saveReminder({ id: existing?.id ?? newId(), title, kind, repeat, date: iso, note, offsets: offsets.filter((d) => valid.includes(d)), notificationIds: existing?.notificationIds ?? [] });
     close();
   };
   const remove = async () => {
@@ -55,16 +57,23 @@ export function AddReminderSheet() {
       <View style={{ gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel={t('reminders.name')}>
         <Text size={14} weight="600">{t('reminders.name')}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {KINDS.map((k) => <Chip key={k} label={t(`reminders.kinds.${k}`)} selected={kind === k} onPress={() => setKind(k)} />)}
+          {KINDS.map((k) => <Chip key={k} label={t(`reminders.kinds.${k}`)} selected={kind === k} onPress={() => pickKind(k)} />)}
         </View>
         {kind === 'other' ? <TextField label={t('reminders.name')} value={custom} onChangeText={setCustom} placeholder={t('reminders.namePlaceholder')} /> : null}
       </View>
-      <TextField label={t('reminders.date')} value={dateText} onChangeText={(v) => { setDateText(v); setError(null); }} placeholder="15.01.2027" keyboardType="numbers-and-punctuation"
+      <TextField label={repeat === 'none' ? t('reminders.date') : t('reminders.nextDate')} value={dateText} onChangeText={(v) => { setDateText(v); setError(null); }} placeholder="15.01.2027" keyboardType="numbers-and-punctuation"
         hint={error ?? (iso ? t('reminders.dateParsed', { date: formatDate(iso, i18n.language, { day: 'numeric', month: 'long', year: 'numeric' }), raw: dateText }) : t('reminders.dateHint'))} />
+      <View style={{ gap: 8 }} accessibilityRole="radiogroup" accessibilityLabel={t('reminders.repeat')}>
+        <Text size={14} weight="600">{t('reminders.repeat')}</Text>
+        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
+          {REPEATS.map((r) => <Chip key={r} label={t(`reminders.repeats.${r}`)} selected={repeat === r} onPress={() => setRepeat(r)} />)}
+        </View>
+        {repeat !== 'none' ? <Text variant="caption" color="muted">{t('reminders.repeatHint')}</Text> : null}
+      </View>
       <View style={{ gap: 8 }}>
         <Text size={14} weight="600">{t('reminders.remindMe')}</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
-          {[90, 60, 30, 14, 7, 1].map((d) => (
+          {offsetChoicesFor(repeat).map((d) => (
             <Chip key={d} label={t('reminders.before', { count: d })} selected={offsets.includes(d)} onPress={() => setOffsets((o) => (o.includes(d) ? o.filter((x) => x !== d) : [...o, d].sort((a, b) => b - a)))} />
           ))}
         </View>

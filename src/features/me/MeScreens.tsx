@@ -14,6 +14,10 @@ import { signOut } from '@/services/auth';
 import { openConsentSettings } from '@/services/consent';
 import { storeName, useEntitlement } from '@/services/purchases';
 import { prefsStore, setConsent, usePrefs } from '@/store/prefs';
+import { syncFxBackgroundTask } from '@/features/fx/background';
+import { cancelAllLocal } from '@/services/notifications';
+import { fxStore } from '@/store/fx';
+import { lessonsStore } from '@/store/lessons';
 import { remindersStore } from '@/store/reminders';
 import { roadmapStore } from '@/store/roadmap';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -101,7 +105,7 @@ export function PrivacyScreen() {
   const { premium } = useEntitlement();
   const [aiHistory, setAiHistory] = useState(true);
   const download = async () => {
-    const data = JSON.stringify({ prefs: prefsStore.get(), roadmap: roadmapStore.get(), reminders: remindersStore.get() }, null, 2);
+    const data = JSON.stringify({ prefs: prefsStore.get(), roadmap: roadmapStore.get(), reminders: remindersStore.get(), lessons: lessonsStore.get(), exchangeRate: fxStore.get() }, null, 2);
     if (Platform.OS === 'web' && typeof document !== 'undefined') {
       const a = document.createElement('a');
       a.href = URL.createObjectURL(new Blob([data], { type: 'application/json' }));
@@ -110,7 +114,7 @@ export function PrivacyScreen() {
     } else await Share.share({ message: data, title: t('me.downloadData') });
   };
   const del = () => {
-    const go = () => { kv.clear(); prefsStore.reset(); roadmapStore.reset(); remindersStore.reset(); void signOut(); router.replace('/onboarding/1'); };
+    const go = () => { kv.clear(); prefsStore.reset(); roadmapStore.reset(); remindersStore.reset(); lessonsStore.reset(); fxStore.reset(); void cancelAllLocal(); void syncFxBackgroundTask(); void signOut(); router.replace('/onboarding/1'); };
     if (Platform.OS === 'web') { if (typeof window !== 'undefined' && window.confirm(t('me.deleteConfirm'))) go(); }
     else Alert.alert(t('me.deleteAccount'), t('me.deleteNote'), [{ text: t('nav.cancel'), style: 'cancel' }, { text: t('me.delete'), style: 'destructive', onPress: go }]);
   };
