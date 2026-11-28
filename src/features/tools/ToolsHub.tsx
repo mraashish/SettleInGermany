@@ -1,4 +1,4 @@
-import { BellRing, BookOpenText, Calculator, CircleDollarSign, Clock, Flame, IndianRupee, Landmark, Languages, MapPin, ShieldAlert, Wallet } from 'lucide-react-native';
+import { BellRing, BookOpenText, Calculator, CircleDollarSign, Clock, Flame, IndianRupee, Landmark, Languages, MapPin, ShieldAlert, ShoppingBasket, Wallet } from 'lucide-react-native';
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -13,6 +13,7 @@ export function ToolsHub() {
     { title: t('tools.daily'), items: [
       { title: t('lesson.title'), sub: t('tools.lessonSub'), href: '/tools/daily-german', icon: Flame },
       { title: t('fx.title'), sub: t('tools.fxSub'), href: '/tools/exchange-rate', icon: IndianRupee },
+      { title: t('groceries.title'), sub: t('tools.groceriesSub'), href: '/tools/groceries', icon: ShoppingBasket },
       { title: t('reminders.title'), sub: t('tools.remindersSub'), href: '/me/reminders', icon: BellRing },
     ] },
     { title: t('tools.compare'), items: [

@@ -1,0 +1,47 @@
+# Weekly grocery deals: reads the supermarkets' official offers pages and fills `grocery_deals`.
+# Needs repository secrets ANTHROPIC_API_KEY, SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY.
+# See docs/GROCERIES.md.
+name: Grocery deals
+
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Mondays 05:00 UTC (6 AM in Germany in winter, 7 AM in summer)
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: 'Only this chain (e.g. lidl). Empty = all.'
+        required: false
+        default: ''
+      dry_run:
+        description: 'Print the deals, do not write to the database'
+        type: boolean
+        default: false
+
+concurrency:
+  group: grocery-deals
+  cancel-in-progress: false
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npx playwright install --with-deps chromium
+      - name: Crawl and extract deals
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          CHAIN: ${{ inputs.chain }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          ARGS=()
+          if [ -n "$CHAIN" ]; then ARGS+=("--chain=$CHAIN"); fi
+          if [ "$DRY_RUN" = "true" ]; then ARGS+=("--dry-run"); fi
+          npx tsx scripts/groceries/crawl.ts "${ARGS[@]}"
