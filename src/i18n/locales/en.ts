@@ -158,7 +158,7 @@ const en = {
     suggest1: 'How do I change my address?', suggest2: 'Do I need a German phone number?', suggest3: 'Can I start a student job before my residence permit appointment?',
   },
   tools: {
-    daily: 'Every day', lessonSub: '5 minutes of survival German', fxSub: 'Euro to NPR and INR, with a rate alert', remindersSub: 'Visa, fees and payouts, reminded in time',
+    daily: 'Every day', lessonSub: '5 minutes of survival German', fxSub: 'Euro to NPR and INR, with a rate alert', groceriesSub: 'This week’s supermarket deals', remindersSub: 'Visa, fees and payouts, reminded in time',
     title: 'Tools', compare: 'Compare', calculators: 'Calculators', reference: 'Reference',
     description: 'Free tools for life in Germany: compare blocked accounts and banks, budget and net-pay calculators, work-day limit tracker and a German phrasebook.',
     blocked: 'Blocked accounts', bank: 'Bank accounts', budget: 'Budget planner', netpay: 'Net pay', worklimit: 'Work-day limit',
@@ -237,6 +237,17 @@ const en = {
     alertNotifTitle: '1 € = {{rate}} now', alertNotifBody: 'The rate reached your level of {{level}}. A good time to send money home?',
     source: 'Rates by {{name}}', disclaimer: 'Reference rate for information only, updated once a day. It is not an offer to exchange money.',
     refresh: 'Refresh rate',
+  },
+  groceries: {
+    title: 'Groceries', description: 'This week’s supermarket deals from Aldi, Lidl, Penny, Netto, Kaufland and more, with links to each shop’s official Prospekt.',
+    aiNote: 'Curated by AI from the shops’ official Prospekte. It can make mistakes, so check the price in the official Prospekt before you go.',
+    allShops: 'All shops', allCategories: 'Everything', filterChain: 'Filter by shop', filterCategory: 'Filter by category',
+    category: { staples: 'Rice, flour, dal and oil', vegetables: 'Fruit and vegetables', dairy: 'Milk, yoghurt and paneer', meat: 'Meat and fish', drinks: 'Drinks', household: 'Household', other: 'Other' },
+    validRange: 'Valid {{from}} to {{to}}', openProspekt: 'Open the official {{chain}} Prospekt', noMatch: 'No deals for this filter this week.',
+    report: 'Wrong price? Report it', reported: 'Thanks, reported',
+    emptyTitle: 'No deals yet this week', emptyBody: 'New deals usually appear on Monday. Meanwhile, open the shops’ Prospekte below.',
+    allProspekte: 'All Prospekte', allProspekteBody: 'The official weekly offers of each shop.', perStore: 'Prices differ by store, so choose your store on their site.',
+    disclaimer: 'Prices may differ by region and store. We are not linked to these shops and earn nothing from them.',
   },
   phrases: {
     description: 'German phrases for the immigration office, citizen’s office, doctor, landlord and bank — with pronunciation and meaning in Nepali, Hindi and English.',
