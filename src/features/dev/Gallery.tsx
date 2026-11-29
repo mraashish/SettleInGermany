@@ -106,7 +106,7 @@ function Column() {
         <AppBar title="Roadmap" back={{ label: 'Home' }} large={false} />
         <StageSwitcher label="Stages" value={stage} onChange={setStage} options={[{ id: 'before', label: 'Before' }, { id: 'first30', label: 'First 30' }, { id: 'living', label: 'Living' }, { id: 'career', label: 'Career' }]} />
         <TabBar active="home" variant="ios" />
-        <TabBar active="guides" variant="android" />
+        <TabBar active="neighborhood" variant="android" />
       </Section>
       <Section title="States">
         <OfflineBanner />

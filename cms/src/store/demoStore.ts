@@ -136,5 +136,9 @@ export function createDemoStore(): ContentStore {
       throw new Error('Inviting editors needs the Supabase project (demo mode).');
     },
     upload: async (file) => URL.createObjectURL(file),
+    moderationQueue: async () => [],
+    moderatePin: async () => {
+      throw new Error('Reviewing pins needs the Supabase project (demo mode).');
+    },
   };
 }

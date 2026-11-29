@@ -6,6 +6,7 @@ import { Dashboard } from './pages/Dashboard';
 import { Editor } from './pages/Editor';
 import { Editors } from './pages/Editors';
 import { Login } from './pages/Login';
+import { Moderation } from './pages/Moderation';
 import { PublishDialog } from './pages/PublishDialog';
 import { COLLECTION_DEFS } from './schema';
 import { store } from './store';
@@ -24,6 +25,7 @@ function Shell() {
   if (section === 'c' && collection && id) page = <Editor key={`${collection}/${id}`} collection={collection} id={id} autoPublish={extra === 'publish'} />;
   else if (section === 'c' && collection) page = <CollectionList key={collection} name={collection} />;
   else if (section === 'editors') page = <Editors />;
+  else if (section === 'neighborhood') page = <Moderation />;
   else page = <Dashboard onPublish={() => setPublishOpen(true)} />;
 
   return (
@@ -32,6 +34,10 @@ function Shell() {
         <div className="brand"><span className="logo" />Content</div>
         <div className="nav">
           <a href="#/" aria-current={!section ? 'page' : undefined}>Overview</a>
+        </div>
+        <div className="nav-label">Neighborhood</div>
+        <div className="nav">
+          <a href="#/neighborhood" aria-current={section === 'neighborhood' ? 'page' : undefined}>Review queue</a>
         </div>
         <div className="nav-label">Collections</div>
         <div className="nav">

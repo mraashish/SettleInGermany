@@ -51,7 +51,9 @@ describe('tab bar', () => {
   it('maps routes to tabs and hides the bar on full-screen flows', () => {
     expect(tabForPath('/')).toBe('home');
     expect(tabForPath('/roadmap/first30')).toBe('home');
-    expect(tabForPath('/guides/register-your-address')).toBe('guides');
+    expect(tabForPath('/guides/register-your-address')).toBe('tools');
+    expect(tabForPath('/neighborhood')).toBe('neighborhood');
+    expect(tabForPath('/neighborhood/new')).toBe('neighborhood');
     expect(tabForPath('/assist/letters/1')).toBe('assist');
     expect(tabForPath('/tools/budget')).toBe('tools');
     expect(tabForPath('/me/privacy')).toBe('me');

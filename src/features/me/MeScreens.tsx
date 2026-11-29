@@ -15,6 +15,7 @@ import { openConsentSettings } from '@/services/consent';
 import { storeName, useEntitlement } from '@/services/purchases';
 import { prefsStore, setConsent, usePrefs } from '@/store/prefs';
 import { syncFxBackgroundTask } from '@/features/fx/background';
+import { deleteMyNeighborhoodData } from '@/features/neighborhood/api';
 import { cancelAllLocal } from '@/services/notifications';
 import { fxStore } from '@/store/fx';
 import { lessonsStore } from '@/store/lessons';
@@ -114,9 +115,9 @@ export function PrivacyScreen() {
     } else await Share.share({ message: data, title: t('me.downloadData') });
   };
   const del = () => {
-    const go = () => { kv.clear(); prefsStore.reset(); roadmapStore.reset(); remindersStore.reset(); lessonsStore.reset(); fxStore.reset(); void cancelAllLocal(); void syncFxBackgroundTask(); void signOut(); router.replace('/onboarding/1'); };
-    if (Platform.OS === 'web') { if (typeof window !== 'undefined' && window.confirm(t('me.deleteConfirm'))) go(); }
-    else Alert.alert(t('me.deleteAccount'), t('me.deleteNote'), [{ text: t('nav.cancel'), style: 'cancel' }, { text: t('me.delete'), style: 'destructive', onPress: go }]);
+    const go = async () => { await deleteMyNeighborhoodData().catch(() => undefined); kv.clear(); prefsStore.reset(); roadmapStore.reset(); remindersStore.reset(); lessonsStore.reset(); fxStore.reset(); void cancelAllLocal(); void syncFxBackgroundTask(); void signOut(); router.replace('/onboarding/1'); };
+    if (Platform.OS === 'web') { if (typeof window !== 'undefined' && window.confirm(t('me.deleteConfirm'))) void go(); }
+    else Alert.alert(t('me.deleteAccount'), t('me.deleteNote'), [{ text: t('nav.cancel'), style: 'cancel' }, { text: t('me.delete'), style: 'destructive', onPress: () => void go() }]);
   };
   return (
     <Screen title={t('me.privacy')} large={false} back={{ label: t('me.title'), href: '/me' }} crumbs={[{ label: t('me.title'), href: '/me' }, { label: t('me.privacy') }]}>

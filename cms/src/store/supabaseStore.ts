@@ -1,7 +1,7 @@
 import { createClient, type SupabaseClient } from '@supabase/supabase-js';
 
 import type { CollectionName } from '../../../src/content/collections';
-import type { ContentStore, Doc, Editor, Json, Release, Revision, Role, User } from './types';
+import type { ContentStore, Doc, Editor, Json, QueuedPin, Release, Revision, Role, User } from './types';
 
 const DOC_COLUMNS = 'id, collection, key, data, sort_order, status, has_changes, published_at, updated_at';
 
@@ -129,6 +129,15 @@ export function createSupabaseStore(url: string, anonKey: string): ContentStore 
       const { error } = await db.storage.from('content-media').upload(path, file, { contentType: file.type, upsert: false });
       fail(error);
       return db.storage.from('content-media').getPublicUrl(path).data.publicUrl;
+    },
+    async moderationQueue() {
+      const { data, error } = await db.rpc('moderation_queue');
+      fail(error);
+      return (data ?? []) as QueuedPin[];
+    },
+    async moderatePin(id, decision, reason) {
+      const { error } = await db.rpc('moderate_pin', { pin: id, decision, reason });
+      fail(error);
     },
   };
 }

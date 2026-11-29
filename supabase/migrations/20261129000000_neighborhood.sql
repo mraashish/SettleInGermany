@@ -36,16 +36,16 @@ insert into public.universities (id, name, city, domains) values
   ('hu-berlin', 'Humboldt-Universität zu Berlin', 'berlin', array['hu-berlin.de']),
   ('tu-berlin', 'Technische Universität Berlin', 'berlin', array['tu-berlin.de']),
   ('uni-hamburg', 'Universität Hamburg', 'hamburg', array['uni-hamburg.de']),
-  ('tum', 'Technische Universität München', 'munich', array['tum.de']),
-  ('lmu', 'LMU München', 'munich', array['lmu.de', 'campus.lmu.de']),
+  ('tum', 'Technische Universität München', 'munchen', array['tum.de']),
+  ('lmu', 'LMU München', 'munchen', array['lmu.de', 'campus.lmu.de']),
   ('uni-paderborn', 'Universität Paderborn', 'paderborn', array['uni-paderborn.de']),
   ('uni-bremen', 'Universität Bremen', 'bremen', array['uni-bremen.de']),
   ('tu-dresden', 'TU Dresden', 'dresden', array['tu-dresden.de']),
-  ('goethe-frankfurt', 'Goethe-Universität Frankfurt', 'frankfurt', array['uni-frankfurt.de']),
+  ('goethe-frankfurt', 'Goethe-Universität Frankfurt', 'frankfurt-am-main', array['uni-frankfurt.de']),
   ('uni-stuttgart', 'Universität Stuttgart', 'stuttgart', array['uni-stuttgart.de']),
   ('kit', 'Karlsruher Institut für Technologie', 'karlsruhe', array['kit.edu']),
   ('rwth', 'RWTH Aachen', 'aachen', array['rwth-aachen.de']),
-  ('uni-koeln', 'Universität zu Köln', 'koeln', array['uni-koeln.de', 'smail.uni-koeln.de'])
+  ('uni-koeln', 'Universität zu Köln', 'koln', array['uni-koeln.de', 'smail.uni-koeln.de'])
 on conflict do nothing;
 
 -- One random salt per database for hashing university emails and codes. Nobody but these functions reads it.

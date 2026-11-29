@@ -52,6 +52,16 @@ export const LEGAL: Record<'impressum' | 'privacy' | 'terms', Doc> = {
         ],
       },
       {
+        title: 'Neighborhood (shared map)',
+        body: [
+          'Neighborhood needs an account. We store the pins you post (text, map position, city, who may see them), your reports, the pins and posters you hide, and a masked form of your first name (for example "ra*****"). Other users see only the masked name, never your account, email, nationality or university. Legal basis: Art. 6(1)(b) GDPR.',
+          'Tips and jobs are stored at a rough position (about 500 m), never an exact address. We never upload where you are.',
+          'Your nationality is used for "Same nation" pins only if you switch it on. Because it can reveal ethnic origin, we ask for your explicit consent (Art. 9(2)(a) GDPR). You can switch it off any time; we then delete it and take your "Same nation" pins off the map.',
+          'University check: we email a code to your university address. We keep only the university and a scrambled (hashed) form of the address so it cannot be used for a second account; the address itself is not stored.',
+          'Reports and moderation decisions are kept so we can handle notices under the EU Digital Services Act. Delete my account removes your pins, reports and Neighborhood profile.',
+        ],
+      },
+      {
         title: 'Notifications',
         body: [
           'If you turn on notifications, we store your device’s push token together with your nationality, status, city and language, so that rule-change notifications reach only people they affect. Legal basis: your consent, Art. 6(1)(a) GDPR. You can switch notifications off at any time in your phone’s settings.',
@@ -84,6 +94,15 @@ export const LEGAL: Record<'impressum' | 'privacy' | 'terms', Doc> = {
   terms: {
     updated: 'Draft · 5 November 2026',
     sections: [
+      {
+        title: 'Neighborhood rules',
+        body: [
+          'Pins must be true, useful and about public places: shops, businesses, sights, public buildings. No private homes and no personal data of other people.',
+          'No phone numbers, emails or links in pins, except the "how to apply" field of a job. There is no chat in the app.',
+          'Jobs are visible to everyone, must pay at least the statutory minimum wage (except compulsory internships) and must not ask for fees or documents before a contract. Cash-only work without a contract is not allowed.',
+          'We remove illegal, hateful, misleading or unsafe content. One report hides a pin for the person who reported it; reports from three accounts take it off the map until we review it. A report of illegal content takes it off the map at once. When we remove your pin we tell you why, and you can contest it by contacting us. Repeated breaches can pause your posting.',
+        ],
+      },
       {
         title: 'What the service is',
         body: [

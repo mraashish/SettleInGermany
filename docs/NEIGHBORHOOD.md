@@ -1,6 +1,6 @@
 # Neighborhood — feature spec
 
-Status: **brainstorm / spec only. Not scheduled for implementation.**
+Status: **implemented (29 Nov 2026)** in the same PR as this spec. See §13 for what was built, what differs from the plan, and the setup steps.
 Written: 29 Nov 2026. Owner decisions are marked **(decided)**; everything else is a proposal to confirm.
 
 ## 1. What it is
@@ -250,3 +250,38 @@ Success measures: weekly active users of Neighborhood, pins created per city per
 4. Drop the "pays cash" tag and make it a report reason instead? (§6.2)
 5. Account age before reports count: 3 days OK? (§7.1)
 6. Who reviews the queue, and how fast? DSA expects "timely" handling; 48 hours is a sensible target.
+
+## 13. Implementation (29 Nov 2026)
+
+### What was built
+
+| Part | Where |
+|---|---|
+| Database: profiles, pins, reports, hides, blocks, confirmations, moderation log, minimum wage, universities | `supabase/migrations/20261129000000_neighborhood.sql` |
+| Database tests (audiences, masking, 3-report rule, account age, illegal = immediate, restore immunity, blocks, consent withdrawal, university check, deletion) | `supabase/tests/neighborhood_test.sql` (run by `npm run db:test`) |
+| University email code | Edge Function `supabase/functions/verify-university` |
+| Neighborhood tab (map + list + pin card) | `app/(tabs)/neighborhood.tsx`, `src/features/neighborhood/` |
+| Add a pin, profile (masked name, nationality opt-in, university, your pins, hidden people), rules | `app/neighborhood/new.tsx`, `profile.tsx`, `rules.tsx` |
+| Guides moved into Tools; tab bar is Home · Neighborhood · Assist · Tools · Me | `src/ui/TabBar.tsx`, `src/lib/navigation.ts`, `src/features/tools/ToolsHub.tsx` |
+| Owner review queue | CMS › Neighborhood › Review queue (`cms/src/pages/Moderation.tsx`) |
+| Privacy policy and terms sections | `src/features/info/legal.ts` |
+| Delete my account also deletes Neighborhood data | `src/features/me/MeScreens.tsx` |
+| Texts in English, Nepali, Hindi | `src/i18n/locales/*.ts` (`neighborhood.*`) |
+
+### Differences from the plan above
+
+- **Location** is stored as plain latitude/longitude columns with an index, not PostGIS. Queries are per city, which is enough at this size and keeps the local database tests simple. Switch to PostGIS if a city gets thousands of pins.
+- **"Something in common"** is implemented as **Same city** (the city from the user's profile). "Same language" is not built.
+- **Map tiles** come from OpenFreeMap (OpenStreetMap data, free, no key). Change with `EXPO_PUBLIC_MAP_STYLE_URL`.
+- **Nationality** uses the onboarding answer (Nepal or India). "Other country" can't use Same nation.
+- **Team pins:** the database function `create_team_pin` exists (editors only), but **no seed pins are added yet**. Seeding needs checked real places per city.
+- **Translate button** and **images** are not built (later phases).
+- The "pays cash" tag is not offered; "Cash only, no contract" is a report reason for jobs.
+
+### Setup before it works
+
+1. Apply the migration to Supabase (`supabase db push`, or run the SQL file).
+2. Deploy the Edge Function: `supabase functions deploy verify-university`, and set the secrets `RESEND_API_KEY` and `NEIGHBORHOOD_MAIL_FROM` (a verified sender in Resend). Without them, university checks say "not set up yet"; everything else works.
+3. Build a new development or store build (`eas build`). The map uses MapLibre's native module, so Expo Go and old builds can't show it.
+4. Add your CMS account as an editor (already the case if you use the CMS) to see the review queue.
+5. Optional: set `EXPO_PUBLIC_MAP_STYLE_URL` for another tile provider.
