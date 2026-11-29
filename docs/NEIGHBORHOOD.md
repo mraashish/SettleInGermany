@@ -19,9 +19,11 @@ Why it matters: it gives users a reason to open the app every week (new jobs, ne
 ## 2. Where it lives
 
 - Route: `app/(tabs)/neighborhood.tsx` (screen code in `src/features/neighborhood/`).
-- Menu placement **(to decide)**: HANDOFF §7.1 fixes five tabs (Home · Guides · Assist · Tools · Me) and leaves room for "job board / community" later. A sixth tab gets cramped on small phones and iOS collapses it into "More". Options:
-  1. Replace the Tools tab with Neighborhood and move Tools into a Home section and Search (recommended: Tools are used occasionally, the map is the "check often" page).
-  2. Keep five tabs and open Neighborhood from a large Home card.
+- Menu placement **(decided)**: Neighborhood **takes the Guides tab's place**. The tabs become **Home · Neighborhood · Assist · Tools · Me**, so the app keeps five tabs.
+  - **Tools stays a tab (decided)**; it is important.
+  - **Guides move inside the Tools page** as their own section at the top ("Guides", opening the existing guides list). Home already surfaces most guides through the roadmap, so users lose little.
+  - Existing guide URLs (`/guides/[slug]`) keep working; only the tab entry moves. Search still finds guides from Home.
+  - This changes HANDOFF §7.1 ("Five tabs everywhere: Home · Guides · Assist · Tools · Me"); update that section when this is built.
 - Reading the map needs no account. **Posting and reporting need an account** (Supabase Auth, already in `src/services/auth.ts`), so every pin and report traces to one account.
 - Offline: show the last loaded pins with the usual offline banner; posting shows "Needs internet".
 
@@ -238,7 +240,7 @@ Success measures: weekly active users of Neighborhood, pins created per city per
 
 ## 12. Open questions for the owner
 
-1. Menu placement: replace Tools tab, or open from a Home card? (§2)
+1. ~~Menu placement~~ Decided: Neighborhood replaces the Guides tab; Guides move inside Tools. (§2)
 2. What does "something in common" mean? Proposed: same city and same language. (§5)
 3. Jobs: OK to exclude the "Same nation" audience for jobs? (§6.3)
 4. Drop the "pays cash" tag and make it a report reason instead? (§6.2)
