@@ -58,7 +58,7 @@ Why it matters: it gives users a reason to open the app every week (new jobs, ne
 
 ## 5. Who can see a pin (decided)
 
-When posting, the poster picks one audience:
+When posting a shop, place or tip, the poster picks one audience (jobs are always public, §6.3):
 
 | Audience | Who sees it | What we need to know about the viewer |
 |---|---|---|
@@ -90,6 +90,7 @@ The audience check runs in Postgres row-level security (or a `security definer` 
 ### 6.1 Structured form (no free-text dumping)
 
 - Job type: Minijob · Werkstudent · Part-time · Full-time · Internship
+- Audience: none, always Anyone (§6.3)
 - City and area (snapped to neighbourhood level unless it's a business address)
 - Hourly pay in € (required)
 - Hours per week (required)
@@ -106,10 +107,13 @@ The audience check runs in Postgres row-level security (or a `security definer` 
 - **Scam warning** on every job: "Never pay a fee to get a job. Never send your passport or residence permit before you have a written contract."
 - Cash jobs: the earlier idea was a "pays cash ⚠" tag. Recommendation: **drop the tag** and add "Job pays cash only / no contract" as a report reason instead, so the app isn't seen as advertising undeclared work.
 
-### 6.3 Jobs and discrimination law
+### 6.3 Jobs are always public (decided)
 
-German anti-discrimination law (AGG §11) says job ads must not exclude people because of ethnic origin, nationality-as-origin, religion and similar. A job visible only to "Same nation" could count as a discriminatory job ad.
-Recommendation: **jobs can only use the audiences Anyone, Same university or Same city**, not Same nation. Shops, places and tips can use every audience.
+Jobs have **no audience choice**: every job is visible to Anyone. The posting form skips the audience step for jobs.
+
+Why: German anti-discrimination law (AGG §11) says job ads must not exclude people because of ethnic origin, religion and similar. A job shown only to "Same nation" could count as a discriminatory job ad. Public jobs also give the Jobs layer the widest reach.
+
+Shops, places and tips keep every audience option.
 
 ### 6.4 Lifecycle
 
@@ -220,7 +224,7 @@ All UI texts in English, Nepali and Hindi (`src/i18n/locales/`). The minimum wag
 | GDPR Art. 9 | Explicit, separate opt-in for nationality (§5.1) |
 | Data processing | DPA with Supabase and the map tile provider; EU region for the database |
 | DSA | Report button + web form, statement of reasons to posters, published content rules, moderation log (§7) |
-| AGG | No "Same nation" audience for jobs (§6.3) |
+| AGG | Jobs are always public, no audience choice (§6.3) |
 | Minimum wage / work limits | Pay check and notes on every job (§6.2) |
 | App Store 1.2 / Google Play UGC policy | Report, block, content filtering, published rules, contact info for the developer |
 | Age | Posting only for confirmed 16+ accounts (existing 16+ step) |
@@ -242,7 +246,7 @@ Success measures: weekly active users of Neighborhood, pins created per city per
 
 1. ~~Menu placement~~ Decided: Neighborhood replaces the Guides tab; Guides move inside Tools. (§2)
 2. What does "something in common" mean? Proposed: same city and same language. (§5)
-3. Jobs: OK to exclude the "Same nation" audience for jobs? (§6.3)
+3. ~~Jobs audience~~ Decided: jobs are always public. (§6.3)
 4. Drop the "pays cash" tag and make it a report reason instead? (§6.2)
 5. Account age before reports count: 3 days OK? (§7.1)
 6. Who reviews the queue, and how fast? DSA expects "timely" handling; 48 hours is a sensible target.
