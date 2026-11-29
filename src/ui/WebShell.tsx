@@ -74,7 +74,7 @@ function LanguageMenu() {
 
 const NAV = [
   { key: 'home', href: '/' },
-  { key: 'guides', href: '/guides' },
+  { key: 'neighborhood', href: '/neighborhood' },
   { key: 'assist', href: '/assist' },
   { key: 'tools', href: '/tools' },
 ] as const;
@@ -98,7 +98,7 @@ export function SiteHeader() {
         <Logo />
         <View accessibilityRole={'navigation' as never} accessibilityLabel={t('nav.main')} style={{ flexDirection: 'row', gap: 4, flex: 1 }}>
           {NAV.map((n) => {
-            const on = n.href === '/' ? path === '/' : path.startsWith(n.href);
+            const on = n.href === '/' ? path === '/' : path.startsWith(n.href) || (n.key === 'tools' && path.startsWith('/guides'));
             return (
               <Link key={n.key} href={n.href as never} asChild>
                 <Pressable accessibilityRole="link" aria-current={on ? 'page' : undefined}

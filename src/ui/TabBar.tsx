@@ -1,5 +1,5 @@
 import { router } from 'expo-router';
-import { BookOpen, Calculator, House, type LucideIcon, Sparkles, User } from 'lucide-react-native';
+import { Calculator, House, type LucideIcon, MapPinned, Sparkles, User } from 'lucide-react-native';
 import React from 'react';
 import { Pressable, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -9,16 +9,17 @@ import { useTheme } from '@/theme/ThemeProvider';
 import { Icon } from './Icon';
 import { Text } from './Text';
 
-export type TabId = 'home' | 'guides' | 'assist' | 'tools' | 'me';
+export type TabId = 'home' | 'neighborhood' | 'assist' | 'tools' | 'me';
 
 export const TAB_HREF: Record<TabId, string> = {
-  home: '/', guides: '/guides', assist: '/assist', tools: '/tools', me: '/me',
+  home: '/', neighborhood: '/neighborhood', assist: '/assist', tools: '/tools', me: '/me',
 };
 
-const ICONS: Record<TabId, LucideIcon> = { home: House, guides: BookOpen, assist: Sparkles, tools: Calculator, me: User };
+const ICONS: Record<TabId, LucideIcon> = { home: House, neighborhood: MapPinned, assist: Sparkles, tools: Calculator, me: User };
 
 /**
  * TabBar (TabBar.dc.html): 5 tabs, Assist is a raised saffron circle in the centre.
+ * Guides moved inside Tools; Neighborhood took their tab (docs/NEIGHBORHOOD.md §2).
  *  iOS / mobile web: 84 px, icons + labels, no pill. Android: 80 px, Material 3 active pill.
  */
 export function TabBar({ active, variant }: { active: TabId | null; variant?: 'ios' | 'android' }) {
@@ -27,7 +28,7 @@ export function TabBar({ active, variant }: { active: TabId | null; variant?: 'i
   const { c } = th;
   const insets = useSafeAreaInsets();
   const android = (variant ?? (th.platform === 'android' ? 'android' : 'ios')) === 'android';
-  const tabs: TabId[] = ['home', 'guides', 'assist', 'tools', 'me'];
+  const tabs: TabId[] = ['home', 'neighborhood', 'assist', 'tools', 'me'];
   return (
     <View
       accessibilityRole="tablist"
@@ -35,7 +36,7 @@ export function TabBar({ active, variant }: { active: TabId | null; variant?: 'i
       style={{
         flexDirection: 'row', backgroundColor: c.surface, borderTopWidth: 1, borderColor: c.border,
         minHeight: (android ? 80 : 84) - (insets.bottom > 0 ? 34 : 0) + insets.bottom,
-        paddingTop: android ? 12 : 6, paddingBottom: Math.max(insets.bottom, android ? 12 : 8), paddingHorizontal: 4,
+        paddingTop: android ? 12 : 6, paddingBottom: Math.max(insets.bottom, android ? 12 : 8), paddingHorizontal: 2,
       }}
     >
       {tabs.map((id) => {
@@ -62,7 +63,7 @@ export function TabBar({ active, variant }: { active: TabId | null; variant?: 'i
             <View style={{ paddingVertical: 4, paddingHorizontal: 20, borderRadius: 999, backgroundColor: on && android ? c.primaryTint : 'transparent' }}>
               <Icon icon={ICONS[id]} color={on ? 'primary' : 'muted'} />
             </View>
-            <Text size={android ? 12 : 11} lineHeight={14} weight={on ? '700' : '500'} color={on ? 'primary' : 'muted'} align="center" numberOfLines={2}>{label}</Text>
+            <Text size={android ? 12 : 11} lineHeight={14} weight={on ? '600' : '500'} color={on ? 'primary' : 'muted'} align="center" numberOfLines={2}>{label}</Text>
           </Pressable>
         );
       })}

@@ -55,6 +55,7 @@
       "expo-sqlite",
       "expo-background-task",
       "expo-apple-authentication",
+      "@maplibre/maplibre-react-native",
       [
         "expo-notifications",
         { "color": "#0F5C63" }

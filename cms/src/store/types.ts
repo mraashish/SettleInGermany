@@ -40,6 +40,25 @@ export interface Editor { user_id: string; email: string | null; role: Role }
 
 export interface User { id: string; email: string | null }
 
+/** A Neighborhood pin waiting for review (3 reports, or reported as illegal). */
+export interface QueuedPin {
+  id: string;
+  type: 'shop' | 'place' | 'tip' | 'job';
+  title: string;
+  note: string;
+  city: string;
+  audience: string;
+  job: Json | null;
+  posted_by: string | null;
+  status: string;
+  urgent: boolean;
+  created_at: string;
+  updated_at: string;
+  reports: { reason: string; counts: boolean; at: string }[];
+  poster_removals: number;
+}
+export type ModerationDecision = 'restore' | 'remove' | 'remove_suspend';
+
 /** Everything the CMS needs from the central database. */
 export interface ContentStore {
   readonly mode: 'supabase' | 'demo';
@@ -69,4 +88,8 @@ export interface ContentStore {
   removeEditor(userId: string): Promise<void>;
   inviteEditor(email: string, role: Role): Promise<void>;
   upload(file: File): Promise<string>;
+
+  /** Neighborhood review queue (editors). */
+  moderationQueue(): Promise<QueuedPin[]>;
+  moderatePin(id: string, decision: ModerationDecision, reason: string | null): Promise<void>;
 }

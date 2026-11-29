@@ -19,6 +19,7 @@ for f in "$ROOT"/supabase/migrations/*.sql; do "${PSQL[@]}" -f "$f"; done
 "${PSQL[@]}" -f "$ROOT/supabase/seed.sql"
 "${PSQL[@]}" -f "$ROOT/supabase/tests/content_cms_test.sql"
 "${PSQL[@]}" -f "$ROOT/supabase/tests/grocery_deals_test.sql"
+"${PSQL[@]}" -f "$ROOT/supabase/tests/neighborhood_test.sql"
 (cd "$ROOT" && npx tsx scripts/validate-parity-sql.ts) > "$DIR/parity.sql"
 "${PSQL[@]}" -f "$DIR/parity.sql"
 # The update script must run on a database that already has content, and publish it.

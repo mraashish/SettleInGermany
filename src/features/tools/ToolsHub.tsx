@@ -1,4 +1,4 @@
-import { BellRing, BookOpenText, Calculator, CircleDollarSign, Clock, Flame, IndianRupee, Landmark, Languages, MapPin, ShieldAlert, ShoppingBasket, Wallet } from 'lucide-react-native';
+import { BellRing, BookOpen, BookOpenText, Calculator, CircleDollarSign, Clock, Flame, IndianRupee, Landmark, Languages, MapPin, ShieldAlert, ShoppingBasket, Wallet } from 'lucide-react-native';
 import React from 'react';
 import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
@@ -10,6 +10,10 @@ export function ToolsHub() {
   const { t } = useTranslation();
   const city = useMyCity();
   const groups = [
+    { title: t('tools.guidesGroup'), items: [
+      { title: t('tools.allGuides'), sub: t('tools.allGuidesSub'), href: '/guides', icon: BookOpen },
+      ...(city.page ? [{ title: t('guides.yourCity', { city: city.name }), sub: t('guides.cityBlurb'), href: `/guides/city/${city.slug}`, icon: MapPin }] : []),
+    ] },
     { title: t('tools.daily'), items: [
       { title: t('lesson.title'), sub: t('tools.lessonSub'), href: '/tools/daily-german', icon: Flame },
       { title: t('fx.title'), sub: t('tools.fxSub'), href: '/tools/exchange-rate', icon: IndianRupee },
@@ -29,7 +33,6 @@ export function ToolsHub() {
       { title: t('tools.phrasebook'), sub: t('tools.phrasebookSub'), href: '/tools/phrasebook', icon: Languages },
       { title: t('tools.safety'), sub: t('tools.safetySub'), href: '/tools/safety', icon: ShieldAlert },
       { title: t('tools.alerts'), sub: t('tools.alertsSub'), href: '/alerts', icon: BookOpenText },
-      ...(city.page ? [{ title: t('guides.yourCity', { city: city.name }), sub: t('guides.cityBlurb'), href: `/guides/city/${city.slug}`, icon: MapPin }] : []),
     ] },
   ];
   return (
