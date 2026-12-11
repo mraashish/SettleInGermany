@@ -1,0 +1,69 @@
+item,group,unit,basket_qty,store,product,pack,pack_price,price_per_unit,basket_cost,status,note,source,date
+Basmati rice,Pantry,kg,1,Aldi Nord,Bon-Ri Basmati Reis,1 kg,2.49,2.49,2.49,verified,Aldi-wide price; this week also a 2 kg offer at 4.49,Aldi press release 2 Jan 2026 + inside-digital 9 Dec 2026,2026-12-11
+Basmati rice,Pantry,kg,1,Aldi Süd,Bon-Ri Basmati Reis,1 kg,2.49,2.49,2.49,verified,,supermarktpreise.com,2026-12-11
+Basmati rice,Pantry,kg,1,Rewe,ja! Basmati Reis,1 kg,2.49,2.49,2.49,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Basmati rice,Pantry,kg,1,Penny,(no online price),,,2.49,2.49,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Wheat flour (Type 405),Pantry,kg,1,Aldi Nord,Weizenmehl Type 405,1 kg,0.59,0.59,0.59,verified,,supermarktpreise.com,2026-12-11
+Wheat flour (Type 405),Pantry,kg,1,Aldi Süd,Qualitäts-Weizenmehl Type 405,1 kg,0.59,0.59,0.59,verified,,supermarktpreise.com,2026-12-11
+Wheat flour (Type 405),Pantry,kg,1,Rewe,ja! Weizenmehl Type 405,1 kg,0.59,0.59,0.59,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Wheat flour (Type 405),Pantry,kg,1,Penny,(no online price),,,0.59,0.59,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Sugar,Pantry,kg,1,Aldi Nord,Raffinade Zucker,1 kg,0.99,0.99,0.99,verified,,supermarktpreise.com,2026-12-11
+Sugar,Pantry,kg,1,Aldi Süd,(white sugar not listed),1 kg,0.99,0.99,0.99,assumed,Assumed same as Aldi Nord,supermarktpreise.com,2026-12-11
+Sugar,Pantry,kg,1,Rewe,ja! Raffinade-Zucker,1 kg,0.99,0.99,0.99,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Sugar,Pantry,kg,1,Penny,(no online price),,,0.99,0.99,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Sunflower oil,Pantry,L,1,Aldi Nord,Sonnenblumenöl,750 ml,2.19,2.92,2.92,verified,,supermarktpreise.com,2026-12-11
+Sunflower oil,Pantry,L,1,Aldi Süd,Bio Sonnenblumenöl,500 ml,1.45,2.90,2.90,verified,Only organic oil listed,supermarktpreise.com,2026-12-11
+Sunflower oil,Pantry,L,1,Rewe,ja! Sonnenblumenöl,1 L,1.89,1.89,1.89,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Sunflower oil,Pantry,L,1,Penny,(no online price),,,2.92,2.92,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+"Black tea, 50 bags",Pantry,pack,1,Aldi Nord,"Schwarztee-Mischung, 50 bags",88 g,0.99,0.99,0.99,verified,,supermarktpreise.com,2026-12-11
+"Black tea, 50 bags",Pantry,pack,1,Aldi Süd,Schwarztee-Mischung,88 g,0.99,0.99,0.99,verified,,supermarktpreise.com,2026-12-11
+"Black tea, 50 bags",Pantry,pack,1,Rewe,"ja! Ceylon Indien, 50 bags",87.5 g,0.99,0.99,0.99,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+"Black tea, 50 bags",Pantry,pack,1,Penny,(no online price),,,0.99,0.99,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Passata (sieved tomatoes),Pantry,L,1,Aldi Nord,Passierte Tomaten,500 ml,0.65,1.30,1.30,verified,,supermarktpreise.com,2026-12-11
+Passata (sieved tomatoes),Pantry,L,1,Aldi Süd,Passierte Tomaten,500 g,0.65,1.30,1.30,verified,,supermarktpreise.com,2026-12-11
+Passata (sieved tomatoes),Pantry,L,1,Rewe,ja! Tomaten passiert,500 g,0.65,1.30,1.30,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Passata (sieved tomatoes),Pantry,L,1,Penny,(no online price),,,1.30,1.30,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Toast bread,Pantry,kg,0.75,Aldi Nord,Sandwichtoast Vollkorn,750 g,1.19,1.59,1.19,verified,,supermarktpreise.com,2026-12-11
+Toast bread,Pantry,kg,0.75,Aldi Süd,Weizen-Sandwichtoast,750 g,1.19,1.59,1.19,verified,,supermarktpreise.com,2026-12-11
+Toast bread,Pantry,kg,0.75,Rewe,ja! Toastbrot Vollkorn,750 g,1.19,1.59,1.19,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Toast bread,Pantry,kg,0.75,Penny,(no online price),,,1.59,1.19,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Fresh milk,Dairy & eggs,L,2,Aldi Nord,Frische Vollmilch 3.5%,1 L,0.95,0.95,1.90,verified,,supermarktpreise.com,2026-12-11
+Fresh milk,Dairy & eggs,L,2,Aldi Süd,Frische Milch 3.8%,1 L,0.88,0.88,1.76,verified,,supermarktpreise.com,2026-12-11
+Fresh milk,Dairy & eggs,L,2,Rewe,ja! Frische Vollmilch 3.5%,1 L,0.95,0.95,1.90,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Fresh milk,Dairy & eggs,L,2,Penny,(no online price),,,0.95,1.90,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Plain yoghurt,Dairy & eggs,kg,1,Aldi Nord,Joghurt mild,500 g,0.79,1.58,1.58,verified,,supermarktpreise.com,2026-12-11
+Plain yoghurt,Dairy & eggs,kg,1,Aldi Süd,"Joghurt 3.5%, 4 x 150 g",600 g,0.89,1.48,1.48,verified,,supermarktpreise.com,2026-12-11
+Plain yoghurt,Dairy & eggs,kg,1,Rewe,ja! Joghurt mild 1.5%,500 g,0.79,1.58,1.58,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Plain yoghurt,Dairy & eggs,kg,1,Penny,(no online price),,,1.58,1.58,estimate,"Penny Zukunftsbauer yoghurt 500 g 0.75 this week, app only; estimate","Estimate, see note",2026-12-11
+Quark (low fat),Dairy & eggs,kg,0.5,Aldi Nord,Speisequark Magerstufe,500 g,1.19,2.38,1.19,verified,,supermarktpreise.com,2026-12-11
+Quark (low fat),Dairy & eggs,kg,0.5,Aldi Süd,Speisequark Magerstufe,500 g,1.19,2.38,1.19,verified,,supermarktpreise.com,2026-12-11
+Quark (low fat),Dairy & eggs,kg,0.5,Rewe,ja! Speisequark Magerstufe,500 g,1.19,2.38,1.19,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Quark (low fat),Dairy & eggs,kg,0.5,Penny,(no online price),,,2.38,1.19,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Butter,Dairy & eggs,kg,0.25,Aldi Nord,Deutsche Markenbutter,250 g,0.99,3.96,0.99,verified,New low price since 25 Nov 2026 (tracker tags it as offer),supermarktpreise.com,2026-12-11
+Butter,Dairy & eggs,kg,0.25,Aldi Süd,Deutsche Markenbutter,250 g,0.99,3.96,0.99,verified,New low price since 25 Nov 2026,supermarktpreise.com,2026-12-11
+Butter,Dairy & eggs,kg,0.25,Rewe,ja! Markenbutter,250 g,0.99,3.96,0.99,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Butter,Dairy & eggs,kg,0.25,Penny,(no online price),,,3.96,0.99,estimate,Penny has Meggle butter 250 g at 0.99 this week (offer); estimate,"Estimate, see note",2026-12-11
+Eggs,Dairy & eggs,10 eggs,1,Aldi Nord,Eier Bodenhaltung,10,2.49,2.49,2.49,verified,,supermarktpreise.com,2026-12-11
+Eggs,Dairy & eggs,10 eggs,1,Aldi Süd,"Eier Bodenhaltung, 18 pack",18,4.19,2.33,2.33,verified,Price shown per 10 eggs,supermarktpreise.com,2026-12-11
+Eggs,Dairy & eggs,10 eggs,1,Rewe,ja! Eier Bodenhaltung,10,2.49,2.49,2.49,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Eggs,Dairy & eggs,10 eggs,1,Penny,(no online price),,,2.49,2.49,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Chicken breast fillet,Meat,kg,1,Aldi Nord,Hähnchen-Innenfilets XXL,800 g,8.99,11.24,11.24,assumed,Regular price not listed; Aldi Süd's 8.99 assumed. This week's offer: 7.49 (9.36/kg),supermarktpreise.com,2026-12-11
+Chicken breast fillet,Meat,kg,1,Aldi Süd,Hähnchen-Innenfilet XXL,800 g,8.99,11.24,11.24,verified,,supermarktpreise.com,2026-12-11
+Chicken breast fillet,Meat,kg,1,Rewe,ja! Hähnchen-Brustfilet,600 g,6.79,11.32,11.32,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Chicken breast fillet,Meat,kg,1,Penny,(no online price),,,11.24,11.24,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Onions,Fresh produce,kg,1,Aldi Nord,"Zwiebeln rot, Klasse 2",1 kg,0.99,0.99,0.99,verified,,supermarktpreise.com,2026-12-11
+Onions,Fresh produce,kg,1,Aldi Süd,Bio Speisezwiebeln,750 g,1.19,1.59,1.59,verified,Only organic onions listed,supermarktpreise.com,2026-12-11
+Onions,Fresh produce,kg,1,Rewe,"Zwiebeln, 2 kg net",2 kg,1.99,1.00,1.00,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Onions,Fresh produce,kg,1,Penny,(no online price),,,0.99,0.99,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Potatoes,Fresh produce,kg,2,Aldi Nord,Kartoffeln,1.5 kg,1.39,0.93,1.86,verified,,supermarktpreise.com,2026-12-11
+Potatoes,Fresh produce,kg,2,Aldi Süd,(not listed),,,0.93,1.86,assumed,Assumed same as Aldi Nord,supermarktpreise.com,2026-12-11
+Potatoes,Fresh produce,kg,2,Rewe,Speisekartoffeln extra dick,2 kg,1.79,0.90,1.80,promo,Offer price this week,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Potatoes,Fresh produce,kg,2,Penny,(no online price),,,0.93,1.86,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Tomatoes,Fresh produce,kg,1,Aldi Nord,Romatomaten,500 g,0.99,1.98,1.98,promo,Offer price this week; no regular price listed,supermarktpreise.com,2026-12-11
+Tomatoes,Fresh produce,kg,1,Aldi Süd,(not listed),,,1.98,1.98,assumed,Assumed same as Aldi Nord,supermarktpreise.com,2026-12-11
+Tomatoes,Fresh produce,kg,1,Rewe,Tomaten Toma Roma,500 g,1.79,3.58,3.58,verified,,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Tomatoes,Fresh produce,kg,1,Penny,(no online price),,,1.98,1.98,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11
+Bananas,Fresh produce,kg,1,Aldi Nord,Bananen lose,per kg,1.19,1.19,1.19,verified,,supermarktpreise.com,2026-12-11
+Bananas,Fresh produce,kg,1,Aldi Süd,(not listed),,,1.19,1.19,assumed,Assumed same as Aldi Nord,supermarktpreise.com,2026-12-11
+Bananas,Fresh produce,kg,1,Rewe,Bio Banane,per kg,,1.99,1.99,verified,Only organic bananas listed,supermarktpreise.com (one Berlin Rewe),2026-12-11
+Bananas,Fresh produce,kg,1,Penny,(no online price),,,1.19,1.19,estimate,No regular Penny shelf price published online; Aldi Nord price used as estimate,"Estimate, see note",2026-12-11

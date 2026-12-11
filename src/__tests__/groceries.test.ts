@@ -1,6 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { checkDeal, dedupe, savingPercent, type ExtractedDeal } from '@/features/groceries/checks';
+import { compareItem, itemId, latestRows, parseCsv, rowsFromCsv, type PriceRow } from '@/features/groceries/prices';
+import { PRICES_SEED } from '@/features/groceries/pricesSeed';
+import en from '@/i18n/locales/en';
 import { robotsAllows } from '../../scripts/groceries/robots';
 
 const TODAY = '2026-11-30'; // a Monday
@@ -43,4 +46,53 @@ describe('robots.txt check', () => {
     expect(robotsAllows('User-agent: *\nAllow: /\n\nUser-agent: SettleInGermanyDealsBot\nDisallow: /', 'SettleInGermanyDealsBot', '/angebote')).toBe(false);
   });
   it('allows everything for an empty file', () => expect(robotsAllows('', 'SettleInGermanyDealsBot', '/x')).toBe(true));
+});
+
+describe('grocery price comparison', () => {
+  type Row = PriceRow;
+  const row = (p: Partial<Row>): Row => ({
+    item: 'basmatiRice', item_name: 'Basmati rice', category: 'staples', unit: 'kg', chain: 'aldi-nord', product: 'Reis', pack: '1 kg',
+    pack_price: 2.49, price_per_unit: 2.49, status: 'verified', checked_on: '2026-12-11', ...p,
+  });
+
+  it('sorts cheapest first and marks the best value', () => {
+    const out = compareItem([row({ chain: 'rewe', price_per_unit: 3 }), row({ chain: 'aldi-sued', price_per_unit: 2 })]);
+    expect(out.map((r) => [r.chain, r.best, r.aboveBest])).toEqual([['aldi-sued', true, null], ['rewe', false, 50]]);
+  });
+  it('marks every shop that ties for best', () => {
+    expect(compareItem([row({ chain: 'rewe' }), row({ chain: 'aldi-sued' })]).every((r) => r.best)).toBe(true);
+  });
+  it('never marks an estimate or assumed price as best, even when it is cheapest', () => {
+    const out = compareItem([row({ chain: 'penny', status: 'estimate', price_per_unit: 1 }), row({ chain: 'rewe', price_per_unit: 2 })]);
+    expect(out.find((r) => r.chain === 'penny')!.best).toBe(false);
+    expect(out.find((r) => r.chain === 'rewe')!.best).toBe(true);
+  });
+  it('counts an offer price as real', () => {
+    expect(compareItem([row({ chain: 'rewe', status: 'promo', price_per_unit: 0.9 }), row({ price_per_unit: 0.93 })])[0]!.best).toBe(true);
+  });
+  it('keeps the newest check per item and shop', () => {
+    expect(latestRows([row({ checked_on: '2026-12-01', price_per_unit: 3 }), row({ price_per_unit: 2 })])).toEqual([row({ price_per_unit: 2 })]);
+  });
+  it('parses quoted CSV fields', () => {
+    expect(parseCsv('a,b\n"x, y","say ""hi"""\n')).toEqual([['a', 'b'], ['x, y', 'say "hi"']]);
+  });
+  it('makes stable item ids', () => {
+    expect(itemId('Wheat flour (Type 405)')).toBe('wheatFlour');
+    expect(itemId('Black tea, 50 bags')).toBe('blackTea50Bags');
+  });
+  it('rejects an unknown shop or a bad price', () => {
+    const head = 'item,group,unit,basket_qty,store,product,pack,pack_price,price_per_unit,basket_cost,status,note,source,date\n';
+    expect(() => rowsFromCsv(head + 'Rice,Pantry,kg,1,Spar,x,1 kg,1,1,1,verified,,,2026-12-11')).toThrow(/unknown store/);
+    expect(() => rowsFromCsv(head + 'Rice,Pantry,kg,1,Rewe,x,1 kg,1,abc,1,verified,,,2026-12-11')).toThrow(/implausible/);
+  });
+  it('bundled seed has 4 shops per item and Penny is always an estimate', () => {
+    const items = new Set(PRICES_SEED.map((r) => r.item));
+    expect(items.size).toBe(17);
+    for (const it of items) expect(PRICES_SEED.filter((r) => r.item === it)).toHaveLength(4);
+    expect(PRICES_SEED.filter((r) => r.chain === 'penny').every((r) => r.status === 'estimate')).toBe(true);
+  });
+  it('has a translated name for every seeded item', () => {
+    const names: Record<string, string> = en.groceries.items;
+    for (const r of PRICES_SEED) expect(names[r.item]).toBeTruthy();
+  });
 });
