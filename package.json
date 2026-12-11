@@ -85,6 +85,7 @@
     "db:update-content": "scripts/db-update-content.sh",
     "content:snapshot": "tsx scripts/content-snapshot.ts",
     "groceries:crawl": "tsx scripts/groceries/crawl.ts",
+    "groceries:prices": "tsx scripts/groceries/prices.ts",
     "eas-build-post-install": "npm run content:snapshot",
     "cms:dev": "npm --prefix cms run dev",
     "cms:build": "npm --prefix cms run build",

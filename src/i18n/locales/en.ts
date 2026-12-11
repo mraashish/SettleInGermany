@@ -248,6 +248,21 @@ const en = {
     emptyTitle: 'No deals yet this week', emptyBody: 'New deals usually appear on Monday. Meanwhile, open the shops’ Prospekte below.',
     allProspekte: 'All Prospekte', allProspekteBody: 'The official weekly offers of each shop.', perStore: 'Prices differ by store, so choose your store on their site.',
     disclaimer: 'Prices may differ by region and store. We are not linked to these shops and earn nothing from them.',
+    compare: {
+      title: 'Compare prices', body: 'Pick an item to see its regular price in each shop, per kg or litre. The best value is highlighted.',
+      pickTitle: 'Choose an item', pickA11y: 'Item: {{item}}. Tap to choose another', shop: 'Shop', price: 'Price {{unit}}',
+      best: 'Best value', above: '{{pct}}% more', noBest: 'No checked price for this item yet, only estimates.',
+      estimateNote: 'Estimate: this shop publishes no regular prices online, so a similar shop’s price is shown. It never counts as the best value.',
+      assumedNote: 'Assumed: this shop’s price was not listed, so the sister chain’s price is shown. It never counts as the best value.',
+      footer: 'Regular shelf prices, checked by AI on {{date}} from public price trackers. They can contain mistakes and differ by region and store (Rewe: one Berlin store). Offers in the Prospekt can be cheaper.',
+      per: { kg: 'per kg', l: 'per litre', pack: 'per pack', '10eggs': 'per 10 eggs' },
+      status: { verified: 'Checked', promo: 'Offer price this week', assumed: 'Assumed', estimate: 'Estimate' },
+    },
+    items: {
+      basmatiRice: 'Basmati rice', wheatFlour: 'Wheat flour (Type 405)', sugar: 'Sugar', sunflowerOil: 'Sunflower oil', blackTea50Bags: 'Black tea, 50 bags',
+      passata: 'Passata (sieved tomatoes)', toastBread: 'Toast bread', freshMilk: 'Fresh milk', plainYoghurt: 'Plain yoghurt', quark: 'Quark (low fat)',
+      butter: 'Butter', eggs: 'Eggs', chickenBreastFillet: 'Chicken breast fillet', onions: 'Onions', potatoes: 'Potatoes', tomatoes: 'Tomatoes', bananas: 'Bananas',
+    },
   },
   phrases: {
     description: 'German phrases for the immigration office, citizen’s office, doctor, landlord and bank — with pronunciation and meaning in Nepali, Hindi and English.',

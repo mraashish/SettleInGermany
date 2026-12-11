@@ -9,6 +9,7 @@ import { formatNumber } from '@/lib/format';
 import { AdSlot, Callout, Card, Chip, Divider, EmptyState, ErrorState, Icon, Pill, Screen, SectionTitle, Skeleton, Text } from '@/ui';
 import { CATEGORIES, savingPercent, type Category } from './checks';
 import { CHAINS } from './chains';
+import { PriceCompare } from './PriceCompare';
 import { DEALS_LIVE, reportDeal, reportedStore, useDeals, type Deal } from './useDeals';
 
 const open = (url: string) => void WebBrowser.openBrowserAsync(url);
@@ -106,6 +107,7 @@ export function GroceriesScreen() {
       description={t('groceries.description')}>
       <Callout kind="warning" text={t('groceries.aiNote')} />
       {main}
+      <PriceCompare />
 
       <Card style={{ gap: 4 }}>
         <SectionTitle>{t('groceries.allProspekte')}</SectionTitle>
